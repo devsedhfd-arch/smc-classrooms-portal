@@ -76,6 +76,7 @@ function submit_(p) {
     s.getRange(r.row, C.spent).setValue(spent);
     s.getRange(r.row, C.progress, 1, 10).setValues([[done.join(', '), pending.join(', '), extra, safe_(remarks), safe_(head), now, 'Submitted', '', '', '']]);
     saveSig_(String(code), head, now, sig);
+    dropSig_('DEO ' + code);
     if (r.rec.status !== 'Submitted') dropSig_(r.rec.wing);
     SpreadsheetApp.flush();
     return { school:findRow_(code).rec, items:ITEMS };
@@ -91,13 +92,17 @@ function deoDecide_(p) {
   var l = auth_(p), code = emis_(p.emis), note = text_(p.note, 300);
   if (p.decision !== 'verify' && p.decision !== 'return') fail_('Choose verify or return.');
   if (p.decision === 'return' && !note) fail_('Write what the school must correct.');
+  var verify = p.decision === 'verify', name = text_(p.name, 80), sig = '';
+  if (verify) { if (!name) fail_('Enter the name of the DEO.'); sig = png_(p.signature); }
   return locked_(function () {
     var r = findRow_(code);
     if (r.rec.wing !== l.wing) fail_('This school is not in your wing.');
     if (r.rec.status !== 'Submitted' && !(p.decision === 'return' && r.rec.status === 'Verified')) fail_('This school has no report waiting for a decision.');
     if (r.rec.submittedAt !== p.submittedAt) fail_('The school changed its report after you opened it. Reload the list and check it again.');
-    r.sheet.getRange(r.row, C.status, 1, 4).setValues([p.decision === 'verify'
-      ? ['Verified', '', l.title, now_()] : ['Returned', safe_(note), '', '']]);
+    var now = now_();
+    r.sheet.getRange(r.row, C.status, 1, 4).setValues([verify
+      ? ['Verified', '', safe_(name + ', ' + l.title), now] : ['Returned', safe_(note), '', '']]);
+    if (verify) saveSig_('DEO ' + code, name, now, sig); else dropSig_('DEO ' + code);
     dropSig_(l.wing);                    // the list changed, so an earlier DEO signature no longer covers it
     SpreadsheetApp.flush();
     return deoView_(l);
@@ -109,7 +114,7 @@ function deoSign_(p) {
   return locked_(function () {
     var v = deoView_(l), key = function (x) { return x.emis + '@' + x.verifiedAt; };
     var ver = v.schools.filter(function (s) { return s.status === 'Verified'; });
-    if (!ver.length) fail_('Verify at least one school before you sign the list.');
+    if (!ver.length || ver.length !== v.schools.length) fail_('The consolidated list can be signed only when all ' + v.schools.length + ' schools are verified. ' + (v.schools.length - ver.length) + ' are left.');
     if (ver.map(key).sort().join() !== (p.covers || []).slice().sort().join()) fail_('The list changed after you opened it. Reload it, check it and sign again.');
     saveSig_(l.wing, name, now_(), sig);
     SpreadsheetApp.flush();
@@ -119,7 +124,8 @@ function deoSign_(p) {
 function deoView_(l) {
   var sigs = sigs_();
   var schools = rows_().filter(function (r) { return r.wing === l.wing; }).map(function (r) {
-    var s = sigs[String(r.emis)]; r.signature = s ? s.png : ''; return r;
+    var s = sigs[String(r.emis)]; r.signature = s ? s.png : '';
+    var d = r.status === 'Verified' && sigs['DEO ' + r.emis]; r.deoSignature = d ? d.png : ''; return r;
   });
   return { wing:l.wing, title:l.title, items:ITEMS, schools:schools, signed:sigs[l.wing] || null };
 }
