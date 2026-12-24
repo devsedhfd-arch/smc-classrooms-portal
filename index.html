@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMC Classrooms Portal, DEA Hafizabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--plaster:#eef1ef;--paper:#fff;--ink:#17272b;--soft:#52656a;--line:#c3cecb;--done:#1f6b4f;--done-bg:#dcebe3;--pend:#a8432b;--pend-bg:#f7e3dc;--act:#1d4f7c;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plaster);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-stretch:88%;line-height:1.15;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.top{background:var(--ink);color:#fff}
+.top>div{max-width:1120px;margin:auto;padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
+.top b{display:block;font-size:20px;font-stretch:88%;line-height:1.2}
+.top span{color:#c2d0d0;font-size:14px}
+.brand{padding-bottom:12px}
+nav{display:flex;gap:4px}
+nav button{background:none;border:0;color:#d9e3e3;padding:10px 18px;border-radius:6px 6px 0 0;cursor:pointer;font-weight:600}
+nav button[aria-current=page]{background:var(--plaster);color:var(--ink)}
+main{max-width:1120px;margin:auto;padding:28px 20px 80px}
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-top:20px}
+.start h1{font-size:clamp(30px,4.6vw,46px);font-weight:750;margin-bottom:12px}
+.start p{margin:0 0 20px;max-width:46ch}
+.ur{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;text-align:right;line-height:2.3;font-size:15px;color:var(--soft)}
+label,.lab{display:block;font-weight:650;margin-bottom:6px}
+input,textarea,select{width:100%;padding:11px 12px;border:1.5px solid #82938f;border-radius:4px;background:#fff}
+input[aria-invalid=true]{border-color:var(--pend);background:#fff8f5}
+.big{font-size:26px;letter-spacing:.06em;font-variant-numeric:tabular-nums;font-weight:600}
+.btn{background:var(--act);color:#fff;border:1.5px solid var(--act);border-radius:4px;padding:11px 20px;font-weight:650;cursor:pointer}
+.btn.alt{background:#fff;color:var(--act)} .btn.warn{background:#fff;color:var(--pend);border-color:var(--pend)}
+.btn:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{padding:12px 14px;border-left:5px solid var(--pend);background:var(--pend-bg);margin:14px 0} .msg.good{border-color:var(--done);background:var(--done-bg)}
+.msg:empty{display:none}
+.rec{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--ink);padding:20px 22px;margin-bottom:30px}
+.rec h1{font-size:clamp(24px,3.4vw,34px);margin-bottom:4px}
+.lockn{color:var(--soft);font-size:14px;margin:0 0 14px}
+dl.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px 22px;margin:0}
+dl.f dt{font-size:14px;color:var(--soft)} dl.f dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+section.s{margin-bottom:38px} section.s>h2{font-size:23px;margin-bottom:4px} section.s>p{margin:0 0 14px;color:var(--soft);max-width:70ch}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.out{padding:11px 12px;border:1.5px dashed #82938f;border-radius:4px;font-weight:700;font-variant-numeric:tabular-nums}
+.out.bad{color:var(--pend);border-color:var(--pend)}
+.err{color:var(--pend);font-size:14px;font-weight:600;min-height:21px;margin-top:4px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:34px;align-items:start}
+.fig{position:sticky;top:14px;background:var(--paper);border:1px solid var(--line);padding:14px}
+.fig p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+svg .p{fill:#fff;stroke:#93a39f;stroke-width:1.2;stroke-dasharray:4 3;transition:fill .25s}
+svg .p.done{fill:var(--c);stroke:var(--ink);stroke-dasharray:none} svg .p.pending{fill:url(#hatch);stroke:var(--pend);stroke-dasharray:none}
+@media(prefers-reduced-motion:reduce){svg .p{transition:none}}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 130px 108px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);margin:0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.it .n{font-weight:600} .it.miss .n{color:var(--pend)}
+.bx{position:relative;margin:0;font-weight:600;font-size:15px}
+.bx input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.bx span{display:flex;gap:8px;align-items:center;border:1.5px solid #82938f;border-radius:4px;background:#fff;padding:8px 9px}
+.bx span:before{content:"";width:17px;height:17px;border:1.5px solid currentColor;border-radius:2px;flex:none;font-size:13px;line-height:15px;text-align:center}
+.bx.d input:checked+span{background:var(--done);border-color:var(--done);color:#fff} .bx.w input:checked+span{background:var(--pend);border-color:var(--pend);color:#fff}
+.bx input:checked+span:before{content:"\2713"}
+.bx input:focus-visible+span{outline:3px solid var(--act);outline-offset:2px}
+.sub{font-size:16px;margin:22px 0 2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+canvas.sig{width:100%;height:150px;background:#fff;border:1.5px solid #82938f;border-radius:4px;touch-action:none;display:block;cursor:crosshair}
+.link{background:none;border:0;color:var(--act);text-decoration:underline;padding:6px 0;cursor:pointer;font-weight:600}
+.tally{display:flex;flex-wrap:wrap;gap:6px 34px;margin:14px 0 4px} .tally b{font-size:28px;font-stretch:85%;margin-right:7px;font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.filters button{border:1.5px solid #82938f;background:#fff;border-radius:4px;padding:7px 13px;cursor:pointer;font-weight:600} .filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+details.sc{background:var(--paper);border:1px solid var(--line);border-left:6px solid #9aa9a6;margin-bottom:8px}
+details.sc.Submitted{border-left-color:var(--act)} details.sc.Verified{border-left-color:var(--done)} details.sc.Returned{border-left-color:var(--pend)}
+details.sc summary{padding:12px 16px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;list-style:none} summary::-webkit-details-marker{display:none}
+summary .nm{font-weight:700} summary small{display:block;color:var(--soft);font-weight:400;font-size:14px} summary .st{font-weight:650}
+.body{padding:4px 16px 18px;border-top:1px solid var(--line)} .body dl.f{margin:14px 0} .body h3{font-size:16px;margin:12px 0 2px} .body p{margin:0}
+.body img,.sigimg{height:62px;display:block}
+.signbox{background:var(--paper);border:1px solid var(--line);padding:20px 22px;margin-top:30px}
+#report{display:none}
+.rep{background:#fff;padding:26px;border:1px solid var(--line);color:#000;font-size:14px;line-height:1.4}
+.rep h1{font-size:19px;text-align:center} .rep .c{text-align:center;margin:4px 0 16px}
+.rep table{border-collapse:collapse;width:100%} .rep th,.rep td{border:1px solid #444;padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:break-word} .rep th{background:#e9eeec;font-weight:650}
+.rep .num{text-align:right;font-variant-numeric:tabular-nums} .rep thead{display:table-header-group} .rep tr{break-inside:avoid}
+.rep .sign{display:flex;justify-content:space-between;gap:30px;margin-top:26px;break-inside:avoid} .rep .sign>div{min-width:220px} .rep .ln{border-top:1px solid #000;padding-top:4px} .rep .gap{height:62px}
+.list{font-size:11px} .list td,.list th{padding:3px 5px} .list img{height:30px;max-width:80px}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.start,.work{grid-template-columns:minmax(0,1fr);gap:22px}.fig{position:static;order:-1}.fig svg{max-height:230px}.start .art{display:none}.money,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.it{grid-template-columns:1fr 1fr}.it .n{grid-column:1/-1}main{padding:20px 16px 60px}}
+@media print{body{background:#fff}.top,main{display:none!important}#report{display:block}.rep{border:0;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header class="top"><div><div class="brand"><b>SMC additional classrooms</b><span>District Education Authority Hafizabad</span></div>
+<nav><button id="tabHead" aria-current="page">School head</button><button id="tabDeo">DEO office</button></nav></div></header>
+<main id="app" aria-live="polite"></main><div id="report"></div>
+<script>
+var API_URL='https://script.google.com/macros/s/AKfycbwU0J50PLHlcNKzg7IAinboiA7uO8kiMj49DPzOR2rupw3SLxc8tNxnEF4X7DZu5XWoUw/exec';                       // only used when the page is hosted outside Apps Script
+var app=document.getElementById('app'),S={},D={};
+function api(a,p){
+  if(window.google&&google.script&&google.script.run)return new Promise(function(ok,no){google.script.run.withSuccessHandler(ok).withFailureHandler(no).api(a,p)}).then(un,net);
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:a,payload:p})}).then(function(r){return r.json()}).then(un,net);
+}
+function un(r){if(!r||!r.ok){var e=new Error(r&&r.error||'No answer from the portal. Try again.');throw e}return r.data}
+function net(){throw new Error('Could not reach the portal. Check the internet connection and try again.')}
+function $(s,r){return(r||document).querySelector(s)} function $$(s,r){return[].slice.call((r||document).querySelectorAll(s))}
+function h(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function rs(n){return n==null?'':'Rs. '+Number(n).toLocaleString('en-US')}
+function digits(v){return String(v).replace(/[^\d]/g,'').slice(0,10)}
+function commas(el){var d=digits(el.value);el.value=d?Number(d).toLocaleString('en-US'):'';return d===''?null:Number(d)}
+function say(el,m,good){el.className='msg'+(good?' good':'');el.textContent=m||'';if(m)el.scrollIntoView({block:'nearest'})}
+function busy(b,on,t){if(on){b.dataset.t=b.textContent;b.textContent=t}else if(b.dataset.t)b.textContent=b.dataset.t;b.disabled=on}
+function sentence(t){return t||'None'}
+
+/* The classroom drawing: left half shows the inside, right half the outside. */
+function P(k,c,shape){return shape.replace('/>',' class="p" data-k="'+k+'" style="--c:'+c+'"/>')}
+function drawing(){return '<svg viewBox="0 0 430 290" role="img" aria-label="Drawing of a classroom that fills in as work is marked"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f7e3dc"/><line x1="0" y1="0" x2="0" y2="7" stroke="#a8432b" stroke-width="2.4"/></pattern></defs>'+
+ '<line x1="6" y1="240" x2="424" y2="240" stroke="#17272b" stroke-width="1.5"/>'+
+ P('foundation','#8f9a98','<path d="M62 242h46v14h12v18H50v-18h12zM312 242h46v14h12v18h-70v-18h12z"/>')+
+ P('plinth','#b9c1bd','<path d="M22 240L66 230v10z"/>')+P('ramp','#a9b2ae','<path d="M354 240v-10l58 10z"/>')+
+ P('brick','#b5654a','<path d="M66 92h288v138H66z"/>')+P('dpc','#2b3a3e','<path d="M62 230h296v9H62z"/>')+
+ P('inplaster','#dfe3dc','<path d="M80 100h124v122H80z"/>')+P('inpaint','#8fbfae','<path d="M80 172h124v50H80z"/>')+P('floor','#7d8a86','<path d="M80 222h124v8H80z"/>')+
+ P('outplaster','#e6ddc8','<path d="M216 100h130v128H216z"/>')+P('outpaint','#d9b45b','<path d="M216 198h130v30H216z"/>')+
+ P('lintel','#6d7a77','<path d="M222 132h118v9H222z"/>')+P('doors','#4b6f91','<path d="M298 141h36v87h-36zM228 141h52v44h-52zM254 141v44M228 163h52"/>')+
+ P('electric','#f0c94a','<path d="M186 150h12v16h-12zM192 150v-50"/>')+
+ P('fans','#3f6f8f','<path d="M140 100h4v16h-4zM108 116h68v6h-68zM88 104h20v5H88z"/>')+
+ P('slab','#8c9794','<path d="M52 78h316v14H52z"/>')+P('roof','#a5533c','<path d="M66 68h288v10H66z"/>')+
+ P('parapet','#c4826b','<path d="M52 42h14v36H52zM354 42h14v36h-14zM66 50h288v18H66z"/>')+'</svg>'}
+function paint(root,m){$$('.p',root).forEach(function(e){e.classList.remove('done','pending');if(m[e.dataset.k])e.classList.add(m[e.dataset.k])})}
+
+/* signature box */
+function Pad(cv){
+  var x=cv.getContext('2d'),on=false,box=null,w=cv.clientWidth||400,H=150,r=2;cv.width=w*r;cv.height=H*r;x.scale(r,r);x.lineWidth=2.2;x.lineCap=x.lineJoin='round';x.strokeStyle='#10243a';
+  function at(e){var b=cv.getBoundingClientRect();var X=(e.clientX-b.left)*w/b.width,Y=(e.clientY-b.top)*H/b.height;box=box?[Math.min(box[0],X),Math.min(box[1],Y),Math.max(box[2],X),Math.max(box[3],Y)]:[X,Y,X,Y];return[X,Y]}
+  cv.onpointerdown=function(e){on=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}var p=at(e);x.beginPath();x.moveTo(p[0],p[1]);e.preventDefault()};
+  cv.onpointermove=function(e){if(!on)return;var p=at(e);x.lineTo(p[0],p[1]);x.stroke()};
+  cv.onpointerup=cv.onpointercancel=function(){on=false};
+  this.clear=function(){x.clearRect(0,0,w,H);box=null};
+  this.png=function(){if(!box||box[2]-box[0]+box[3]-box[1]<30)return'';
+    var a=Math.max(0,box[0]-6),b=Math.max(0,box[1]-6),W=Math.min(w,box[2]+6)-a,h2=Math.min(H,box[3]+6)-b,k=Math.min(1.5,420/W,160/h2),o,u;
+    do{o=document.createElement('canvas');o.width=Math.ceil(W*k);o.height=Math.ceil(h2*k);o.getContext('2d').drawImage(cv,a*r,b*r,W*r,h2*r,0,0,o.width,o.height);u=o.toDataURL('image/png');k*=.75}while(u.length>44000&&k>.1);return u};
+}
+
+/* ---------- school head ---------- */
+function headStart(m){
+  app.innerHTML='<div class="start"><div><h1>Report the work on your new classrooms</h1><p>Enter your school’s EMIS code to open its record.</p><form id="f"><label for="em">EMIS code</label><input id="em" class="big" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="34510001"><div class="msg" id="m" role="alert"></div><button class="btn" style="margin-top:14px">Open my school</button></form><p class="ur" style="margin-top:18px">اپنے سکول کا ایمس کوڈ لکھیں، پھر اپنے کمروں کے کام اور اخراجات کی تفصیل درج کریں۔</p></div><div class="art">'+drawing()+'</div></div>';
+  var demo={foundation:'done',dpc:'done',brick:'done',lintel:'done',slab:'done',parapet:'done',inplaster:'done',floor:'done',plinth:'done',roof:'pending',outplaster:'pending',doors:'pending'};paint(app,demo);
+  if(m)say($('#m'),m);
+  $('#em').oninput=function(){this.value=this.value.replace(/\D/g,'')};
+  $('#f').onsubmit=function(e){e.preventDefault();var b=$('.btn',this);busy(b,true,'Opening…');api('school',{emis:$('#em').value}).then(function(d){S=d;S.marks=Object.assign({},d.school.marks);d.school.status==='Verified'||d.school.status==='Submitted'?headDone():headForm()}).catch(function(x){busy(b,false);say($('#m'),x.message)})};
+}
+function recCard(s){return '<div class="rec"><h1>'+h(s.name)+'</h1><p class="lockn">Locked office record. Contact the DEA office if any of this is wrong.</p><dl class="f">'+[['EMIS code',s.emis],['Wing',s.wing],['District',s.district],['Tehsil',s.tehsil],['Rooms started by SMC',s.rooms],['Funds transferred',rs(s.funds)]].map(function(p){return'<div><dt>'+p[0]+'</dt><dd>'+h(p[1])+'</dd></div>'}).join('')+'</dl></div>'}
+function headForm(){
+  var s=S.school,core=S.items.filter(function(i){return i.core}),more=S.items.filter(function(i){return!i.core});
+  function it(i){var v=S.marks[i.k];return'<fieldset class="it" data-k="'+i.k+'" aria-label="'+h(i.n)+'"><span class="n">'+h(i.n)+'</span><label class="bx d"><input type="checkbox" value="done"'+(v==='done'?' checked':'')+'><span>'+(i.d==='installed'?'Installed':'Completed')+'</span></label><label class="bx w"><input type="checkbox" value="pending"'+(v==='pending'?' checked':'')+'><span>Pending</span></label></fieldset>'}
+  app.innerHTML=recCard(s)+(s.status==='Returned'?'<div class="msg"><b>Your DEO returned this report.</b> '+h(s.note)+'</div>':'')+
+  '<form id="f" novalidate><section class="s"><h2>Money</h2><p>Expenditure cannot be more than the funds transferred. The balance works itself out.</p><div class="money"><div><span class="lab">Funds transferred</span><div class="out" style="border-style:solid;background:#e2e8e5">'+rs(s.funds)+'</div></div><div><label for="sp">Expenditure to date (Rs.)</label><input id="sp" inputmode="numeric" autocomplete="off" value="'+h(s.spent==null?'':s.spent)+'"><div class="err" id="spE" role="alert"></div></div><div><span class="lab">Unspent balance</span><div class="out" id="un"></div></div></div></section>'+
+  '<section class="s"><h2>Physical progress</h2><p>For each item tap one box. If any room still needs the item, mark it pending.</p><p class="ur">جو کام مکمل ہو چکا ہے اس پر Completed اور جو باقی ہے اس پر Pending دبائیں۔</p><div class="work"><div>'+core.map(it).join('')+'<h3 class="sub">Other parts of the building</h3><p class="lockn" style="margin:0">Mark these only if they are part of your work.</p>'+more.map(it).join('')+'<div style="margin-top:16px"><label for="ot">Any other pending work</label><input id="ot" maxlength="200" value="'+h(s.other)+'"></div></div><div class="fig">'+drawing()+'<p id="cnt"></p></div></div></section>'+
+  '<section class="s"><h2>Additional funds required</h2><p>The amount still needed for the pending items after the unspent balance is fully used. Write 0 if none.</p><div class="two"><div><label for="ex">Additional funds (Rs.)</label><input id="ex" inputmode="numeric" autocomplete="off" value="'+h(s.extra==null?'':s.extra)+'"><div class="err" id="exE" role="alert"></div></div><div><label for="rm">Remarks (optional)</label><textarea id="rm" rows="2" maxlength="500">'+h(s.remarks)+'</textarea></div></div></section>'+
+  '<section class="s"><h2>Signature</h2><div class="two" style="margin-top:12px"><div><label for="hn">Name of school head</label><input id="hn" maxlength="80" autocomplete="name" value="'+h(s.head)+'"></div><div><span class="lab">Sign here with a finger or mouse</span><canvas class="sig" aria-label="Signature box"></canvas><button type="button" class="link" id="cl">Clear signature</button></div></div></section>'+
+  '<div class="msg" id="m" role="alert"></div><div class="row"><button class="btn">Send report</button><button type="button" class="btn alt" id="bk">Open another school</button></div></form>';
+  var pad=new Pad($('canvas.sig')),sp=$('#sp'),ex=$('#ex');$('#cl').onclick=function(){pad.clear()};$('#bk').onclick=function(){headStart()};
+  function money(){var v=commas(sp),bad=v!=null&&v>s.funds;$('#un').textContent=v==null?'Enter expenditure':rs(s.funds-v);$('#un').classList.toggle('bad',bad);sp.setAttribute('aria-invalid',bad);$('#spE').textContent=bad?'This is '+rs(v-s.funds)+' more than the funds transferred.':'';return v!=null&&!bad}
+  function tally(){paint($('.fig'),S.marks);var d=0,p=0;S.items.forEach(function(i){if(S.marks[i.k]==='done')d++;if(S.marks[i.k]==='pending')p++});$('#cnt').textContent=d+' completed, '+p+' pending. Solid parts are completed; striped parts are pending.';fund();return p}
+  function fund(){var v=commas(ex),any=$('#ot').value.trim()||S.items.some(function(i){return S.marks[i.k]==='pending'}),bad=v>0&&!any;ex.setAttribute('aria-invalid',bad);$('#exE').textContent=bad?'No item is marked pending, so no additional funds can be asked for.':'';return v!=null&&!bad}
+  sp.oninput=money;ex.oninput=fund;$('#ot').oninput=fund;
+  $$('.it').forEach(function(f){$$('input',f).forEach(function(c){c.onchange=function(){$$('input',f).forEach(function(o){if(o!==c)o.checked=false});if(c.checked)S.marks[f.dataset.k]=c.value;else delete S.marks[f.dataset.k];f.classList.remove('miss');tally()}})});
+  money();tally();
+  $('#f').onsubmit=function(e){e.preventDefault();var m=$('#m'),miss=core.filter(function(i){return!S.marks[i.k]});
+    $$('.it').forEach(function(f){f.classList.toggle('miss',miss.some(function(i){return i.k===f.dataset.k}))});
+    if(!money()){say(m,'Correct the expenditure to date.');return sp.focus()}
+    if(miss.length)return say(m,'Mark these items as completed or pending: '+miss.map(function(i){return i.n}).join(', ')+'.');
+    if(!fund()){say(m,$('#exE').textContent||'Enter the additional funds required, or 0.');return ex.focus()}
+    if(!$('#hn').value.trim()){say(m,'Enter the name of the school head.');return $('#hn').focus()}
+    var png=pad.png();if(!png)return say(m,'Sign in the signature box.');
+    var b=$('.btn',this);say(m,'');busy(b,true,'Sending…');
+    api('submit',{emis:s.emis,spent:digits(sp.value),extra:digits(ex.value),marks:S.marks,other:$('#ot').value,remarks:$('#rm').value,head:$('#hn').value,signature:png}).then(function(d){S=d;S.marks=Object.assign({},d.school.marks);try{localStorage.setItem('smc_sig_'+s.emis,JSON.stringify({at:d.school.submittedAt,png:png}))}catch(_){}S.png=png;headDone(true)}).catch(function(x){busy(b,false);say(m,x.message)})};
+  scrollTo(0,0);
+}
+function headDone(fresh){
+  var s=S.school;if(!S.png){try{var k=JSON.parse(localStorage.getItem('smc_sig_'+s.emis)||'null');if(k&&k.at===s.submittedAt)S.png=k.png}catch(_){}}
+  var ver=s.status==='Verified';
+  app.innerHTML='<div class="msg good">'+(ver?'<b>Verified by '+h(s.verifiedBy)+'</b> on '+h(s.verifiedAt)+'. This report is locked.':'<b>'+(fresh?'Report sent.':'This report was sent on '+h(s.submittedAt)+'.')+'</b> It is waiting for your DEO to verify it.')+'</div><div class="row" style="margin-bottom:18px"><button class="btn" id="pr">Print report</button>'+(ver?'':'<button class="btn alt" id="ed">Change report</button>')+'<button class="btn alt" id="bk">Open another school</button></div>'+school(s,S.png);
+  $('#pr').onclick=function(){print_(school(s,S.png),'portrait')};$('#bk').onclick=function(){headStart()};if(!ver)$('#ed').onclick=function(){headForm()};scrollTo(0,0);
+}
+function school(s,png){
+  function r(a,b){return'<tr><th style="width:36%">'+a+'</th><td>'+h(b)+'</td></tr>'}
+  return'<div class="rep"><h1>Financial and physical progress of additional classrooms initiated through SMC</h1><p class="c">District Education Authority Hafizabad</p><table>'+r('School',s.name)+r('EMIS code',s.emis)+r('Wing',s.wing)+r('District / Tehsil',s.district+' / '+s.tehsil)+r('Rooms where work started by SMC',s.rooms)+r('Total funds transferred to SMC',rs(s.funds))+r('Total expenditure incurred to date',rs(s.spent))+r('Unspent balance with SMC / school',rs(s.unspent))+r('Current physical progress',sentence(s.progress))+r('Remaining / balance works',sentence(s.remaining))+r('Additional funds required',rs(s.extra))+r('Remarks',sentence(s.remarks))+r('Submitted at',s.submittedAt)+r('DEO verification',s.status==='Verified'?s.verifiedBy+', '+s.verifiedAt:'Not verified yet')+'</table><div class="sign"><div><div class="gap">'+(png?'<img class="sigimg" alt="Signature of school head" src="'+h(png)+'">':'')+'</div><div class="ln">'+h(s.head)+'<br>Head, '+h(s.name)+(png?'':'<br><small>Signature is on record at DEA</small>')+'</div></div></div></div>'}
+function print_(html,o){var st=$('#pg')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'pg'}));st.textContent='@page{size:A4 '+o+';margin:12mm}';$('#report').innerHTML=html;var im=$$('#report img');Promise.all(im.map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(function(){window.print()})}
+
+/* ---------- DEO ---------- */
+function deoStart(){
+  if(D.v)return deoList();
+  app.innerHTML='<div class="start"><div><h1>Verify your schools</h1><p>Choose your office and enter its PIN.</p><form id="f"><label for="w">Office</label><select id="w"><option value="">Loading offices…</option></select><label for="pn" style="margin-top:14px">PIN</label><input id="pn" class="big" type="password" inputmode="numeric" maxlength="12" autocomplete="off"><div class="msg" id="m" role="alert"></div><button class="btn" style="margin-top:14px">Open dashboard</button></form></div></div>';
+  api('deoWings').then(function(l){if($('#w'))$('#w').innerHTML=l.map(function(x){return'<option value="'+h(x.wing)+'">'+h(x.title)+'</option>'}).join('')}).catch(function(x){if($('#m'))say($('#m'),x.message)});
+  $('#f').onsubmit=function(e){e.preventDefault();var b=$('.btn',this);D={auth:{wing:$('#w').value,pin:$('#pn').value},tab:'Submitted',q:''};busy(b,true,'Opening…');api('deoOpen',D.auth).then(function(v){D.v=v;deoList()}).catch(function(x){busy(b,false);say($('#m'),x.message)})};
+}
+var LAB={Submitted:'To verify',Verified:'Verified',Returned:'Returned',none:'Not sent yet',all:'All schools'};
+function st(s){return s.status||'none'}
+function deoList(msg,good){
+  var v=D.v,n={all:v.schools.length,Submitted:0,Verified:0,Returned:0,none:0};v.schools.forEach(function(s){n[st(s)]++});
+  var ver=v.schools.filter(function(s){return s.status==='Verified'});
+  app.innerHTML='<h1 style="font-size:32px">'+h(v.title)+'</h1><div class="tally"><span><b>'+n.Verified+'</b>verified</span><span><b>'+n.Submitted+'</b>to verify</span><span><b>'+n.Returned+'</b>returned</span><span><b>'+n.none+'</b>not sent yet</span></div><div class="msg" id="m" role="alert"></div>'+
+  '<div class="filters">'+['Submitted','Verified','Returned','none','all'].map(function(k){return'<button data-t="'+k+'" aria-pressed="'+(D.tab===k)+'">'+LAB[k]+' ('+n[k]+')</button>'}).join('')+'<input id="q" placeholder="Search school or EMIS" aria-label="Search school or EMIS" style="flex:1;min-width:190px;padding:7px 12px" value="'+h(D.q)+'"></div><div id="ls"></div>'+
+  '<div class="signbox"><h2 style="font-size:23px">Verified schools list</h2>'+(v.signed?'<p>Signed by '+h(v.signed.name)+' on '+h(v.signed.at)+', covering '+ver.length+' of '+n.all+' schools. Any new decision removes this signature, and the list must be signed again.</p><button class="btn" id="pl">Print signed list</button>':ver.length?'<p>'+ver.length+' of '+n.all+' schools are verified. Sign the list, then print it and submit it to the DEA office.</p><div class="two"><div><label for="dn">Name of DEO</label><input id="dn" maxlength="80"></div><div><span class="lab">Sign here with a finger or mouse</span><canvas class="sig" aria-label="Signature box"></canvas><button type="button" class="link" id="cl">Clear signature</button></div></div><button class="btn" id="sg">Sign list</button>':'<p>Verify at least one school. The list can be signed and printed after that.</p>')+'</div><p class="row" style="margin-top:20px"><button class="btn alt" id="rl">Reload list</button><button class="btn alt" id="lo">Close dashboard</button></p>';
+  if(msg)say($('#m'),msg,good);rowsD();
+  $$('.filters button').forEach(function(b){b.onclick=function(){D.tab=b.dataset.t;$$('.filters button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});rowsD()}});
+  $('#q').oninput=function(){D.q=this.value;rowsD()};$('#lo').onclick=function(){D={};deoStart()};
+  $('#rl').onclick=function(){var b=this;busy(b,true,'Reloading…');api('deoOpen',D.auth).then(function(x){D.v=x;deoList()}).catch(function(x){busy(b,false);say($('#m'),x.message)})};
+  if($('#pl'))$('#pl').onclick=function(){print_(listRep(v,ver),'landscape')};
+  if($('#sg')){var pad=new Pad($('canvas.sig'));$('#cl').onclick=function(){pad.clear()};$('#sg').onclick=function(){var b=this,png=pad.png(),nm=$('#dn').value.trim();if(!nm)return say($('#m'),'Enter the name of the DEO.');if(!png)return say($('#m'),'Sign in the signature box.');busy(b,true,'Signing…');api('deoSign',Object.assign({name:nm,signature:png,covers:ver.map(function(s){return s.emis+'@'+s.verifiedAt})},D.auth)).then(function(x){D.v=x;deoList('List signed. You can print it now.',true)}).catch(function(x){busy(b,false);say($('#m'),x.message)})}}
+}
+function rowsD(){
+  var q=D.q.trim().toLowerCase(),l=D.v.schools.filter(function(s){return(D.tab==='all'||st(s)===D.tab)&&(!q||(s.name+' '+s.emis).toLowerCase().indexOf(q)>=0)});
+  $('#ls').innerHTML=l.length?l.map(function(s){var k=st(s);return'<details class="sc '+k+'" data-e="'+s.emis+'"><summary><span class="nm">'+h(s.name)+'<small>EMIS '+s.emis+', '+h(s.tehsil)+', '+s.rooms+(s.rooms>1?' rooms':' room')+'</small></span><span class="st">'+LAB[k]+(s.status?'<small>Spent '+rs(s.spent)+' of '+rs(s.funds)+'</small>':'<small>Funds '+rs(s.funds)+'</small>')+'</span></summary><div class="body"></div></details>'}).join(''):'<p>'+(q?'No school matches this search.':D.tab==='Submitted'?'No report is waiting. New reports from schools appear here after you reload.':'No schools here.')+'</p>';
+  $$('details.sc').forEach(function(d){d.ontoggle=function(){if(d.open&&!d.dataset.f){d.dataset.f=1;fill(d)}}});
+}
+function fill(d){
+  var s=D.v.schools.filter(function(x){return String(x.emis)===d.dataset.e})[0],b=$('.body',d);
+  if(!s.status){b.innerHTML='<p style="padding-top:12px">This school has not sent its report yet.</p>';return}
+  b.innerHTML='<dl class="f">'+[['Funds transferred',rs(s.funds)],['Expenditure',rs(s.spent)],['Unspent balance',rs(s.unspent)],['Additional funds required',rs(s.extra)],['Sent at',s.submittedAt]].map(function(p){return'<div><dt>'+p[0]+'</dt><dd>'+h(p[1])+'</dd></div>'}).join('')+'</dl><div class="work" style="grid-template-columns:minmax(0,1fr) minmax(0,300px)"><div><h3>Completed</h3><p>'+h(sentence(s.progress))+'</p><h3>Pending</h3><p>'+h(sentence(s.remaining))+'</p><h3>Remarks</h3><p>'+h(sentence(s.remarks))+'</p>'+(s.note?'<h3>Returned with this note</h3><p>'+h(s.note)+'</p>':'')+'<h3>Signed by '+h(s.head)+'</h3>'+(s.signature?'<img alt="Signature of school head" src="'+h(s.signature)+'">':'')+'</div><div>'+drawing().replace(/hatch/g,'hatch'+s.emis)+'</div></div><div class="msg" role="alert"></div><div class="row" style="margin-top:14px">'+(s.status==='Submitted'?'<button class="btn" data-a="verify">Verify school</button>':'')+(s.status!=='Returned'?'<button class="btn warn" data-a="ask">Return for correction</button>':'')+'<button class="btn alt" data-a="print">Print report</button></div><div class="ret" hidden style="margin-top:14px"><label>What must the school correct?<input maxlength="300" style="margin-top:6px"></label><button class="btn warn" data-a="return" style="margin-top:10px">Return to school</button></div>';
+  paint(b,s.marks);$$('.p.pending',b).forEach(function(e){e.style.fill='url(#hatch'+s.emis+')'});
+  $$('button',b).forEach(function(x){x.onclick=function(){var a=x.dataset.a;if(a==='print')return print_(school(s,s.signature),'portrait');if(a==='ask'){$('.ret',b).hidden=false;return $('.ret input',b).focus()}
+    var note=$('.ret input',b).value.trim();if(a==='return'&&!note)return say($('.msg',b),'Write what the school must correct.');
+    busy(x,true,a==='verify'?'Verifying…':'Returning…');api('deoDecide',Object.assign({emis:s.emis,decision:a,note:note,submittedAt:s.submittedAt},D.auth)).then(function(v){D.v=v;deoList(s.name+(a==='verify'?' verified.':' returned to the school.'),true)}).catch(function(e){busy(x,false);say($('.msg',b),e.message)})}});
+}
+function listRep(v,l){
+  var t=function(k){return l.reduce(function(a,s){return a+(s[k]||0)},0).toLocaleString('en-US')},m=function(n){return'<td class="num">'+Number(n).toLocaleString('en-US')+'</td>'};
+  return'<div class="rep"><h1>Verified schools: financial and physical progress of additional classrooms through SMC</h1><p class="c">'+h(v.title)+'. '+l.length+' of '+v.schools.length+' schools verified.</p><table class="list"><thead><tr><th>Sr.</th><th>EMIS</th><th>School</th><th>Tehsil</th><th>Rooms</th><th>Funds (Rs.)</th><th>Spent (Rs.)</th><th>Unspent (Rs.)</th><th>Completed work</th><th>Pending work</th><th>Additional funds (Rs.)</th><th>Verified at</th><th>Signature of head</th></tr></thead><tbody>'+l.map(function(s,i){return'<tr><td>'+(i+1)+'</td><td>'+s.emis+'</td><td>'+h(s.name)+'</td><td>'+h(s.tehsil)+'</td>'+m(s.rooms)+m(s.funds)+m(s.spent)+m(s.unspent)+'<td>'+h(sentence(s.progress))+'</td><td>'+h(sentence(s.remaining))+'</td>'+m(s.extra)+'<td>'+h(s.verifiedAt)+'</td><td>'+(s.signature?'<img alt="" src="'+h(s.signature)+'">':'')+h(s.head)+'</td></tr>'}).join('')+'<tr><th colspan="4">Total</th><th class="num">'+t('rooms')+'</th><th class="num">'+t('funds')+'</th><th class="num">'+t('spent')+'</th><th class="num">'+t('unspent')+'</th><th colspan="2"></th><th class="num">'+t('extra')+'</th><th colspan="2"></th></tr></tbody></table><div class="sign"><div></div><div><div class="gap"><img class="sigimg" alt="Signature of DEO" src="'+h(v.signed.png)+'"></div><div class="ln">'+h(v.signed.name)+'<br>'+h(v.title)+'<br>Signed '+h(v.signed.at)+'</div></div></div></div>'}
+function tab(d){$('#tabHead').removeAttribute('aria-current');$('#tabDeo').removeAttribute('aria-current');$(d?'#tabDeo':'#tabHead').setAttribute('aria-current','page');d?deoStart():headStart()}
+$('#tabHead').onclick=function(){tab(0)};$('#tabDeo').onclick=function(){tab(1)};headStart();
+</script></body></html>
